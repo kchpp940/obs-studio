@@ -28,3 +28,10 @@ target_include_directories(test_os_path PRIVATE ${CMOCKA_INCLUDE_DIR})
 target_link_libraries(test_os_path PRIVATE OBS::libobs ${CMOCKA_LIBRARIES})
 
 add_test(test_os_path ${CMAKE_CURRENT_BINARY_DIR}/test_os_path)
+
+# Output validation test
+add_executable(test_output_validation test_output_validation.c)
+target_include_directories(test_output_validation PRIVATE ${CMOCKA_INCLUDE_DIR})
+target_link_libraries(test_output_validation PRIVATE OBS::libobs ${CMOCKA_LIBRARIES})
+
+add_test(test_output_validation ${CMAKE_CURRENT_BINARY_DIR}/test_output_validation)
