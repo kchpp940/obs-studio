@@ -19,6 +19,8 @@
 
 #include "OBSBasic.hpp"
 
+#include <components/OutputPreCheck.hpp>
+
 #include <qt-wrappers.hpp>
 
 #include <QDir>
@@ -92,22 +94,7 @@ void OBSBasic::ResizeOutputSizeOfSource()
 
 const char *OBSBasic::GetCurrentOutputPath()
 {
-	const char *path = nullptr;
-	const char *mode = config_get_string(Config(), "Output", "Mode");
-
-	if (strcmp(mode, "Advanced") == 0) {
-		const char *advanced_mode = config_get_string(Config(), "AdvOut", "RecType");
-
-		if (strcmp(advanced_mode, "FFmpeg") == 0) {
-			path = config_get_string(Config(), "AdvOut", "FFFilePath");
-		} else {
-			path = config_get_string(Config(), "AdvOut", "RecFilePath");
-		}
-	} else {
-		path = config_get_string(Config(), "SimpleOutput", "FilePath");
-	}
-
-	return path;
+	return OutputPreCheck::GetCurrentOutputPath();
 }
 
 void OBSBasic::OutputPathInvalidMessage()
@@ -119,24 +106,10 @@ void OBSBasic::OutputPathInvalidMessage()
 
 bool OBSBasic::IsFFmpegOutputToURL() const
 {
-	const char *mode = config_get_string(Config(), "Output", "Mode");
-	if (strcmp(mode, "Advanced") == 0) {
-		const char *advanced_mode = config_get_string(Config(), "AdvOut", "RecType");
-		if (strcmp(advanced_mode, "FFmpeg") == 0) {
-			bool is_local = config_get_bool(Config(), "AdvOut", "FFOutputToFile");
-			if (!is_local)
-				return true;
-		}
-	}
-
-	return false;
+	return OutputPreCheck::IsFFmpegOutputToURL();
 }
 
 bool OBSBasic::OutputPathValid()
 {
-	if (IsFFmpegOutputToURL())
-		return true;
-
-	const char *path = GetCurrentOutputPath();
-	return path && *path && QDir(path).exists();
+	return OutputPreCheck::IsOutputPathValid();
 }

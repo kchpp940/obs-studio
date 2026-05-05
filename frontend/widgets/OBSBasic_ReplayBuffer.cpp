@@ -19,6 +19,7 @@
 
 #include "OBSBasic.hpp"
 
+#include <components/OutputPreCheck.hpp>
 #include <components/UIValidation.hpp>
 
 #include <qt-wrappers.hpp>
@@ -76,15 +77,8 @@ void OBSBasic::StartReplayBuffer()
 	if (!UIValidation::NoSourcesConfirmation(this))
 		return;
 
-	if (!OutputPathValid()) {
-		OutputPathInvalidMessage();
+	if (!OutputPreCheck::ValidateReplayBufferStart(this))
 		return;
-	}
-
-	if (LowDiskSpace()) {
-		DiskSpaceMessage();
-		return;
-	}
 
 	OnEvent(OBS_FRONTEND_EVENT_REPLAY_BUFFER_STARTING);
 

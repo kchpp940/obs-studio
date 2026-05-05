@@ -19,6 +19,7 @@
 
 #include "OBSBasic.hpp"
 
+#include <components/OutputPreCheck.hpp>
 #include <components/UIValidation.hpp>
 #include <dialogs/OBSRemux.hpp>
 
@@ -113,15 +114,8 @@ void OBSBasic::StartRecording()
 	if (disableOutputsRef)
 		return;
 
-	if (!OutputPathValid()) {
-		OutputPathInvalidMessage();
+	if (!OutputPreCheck::ValidateRecordingStart(this, IsFFmpegOutputToURL()))
 		return;
-	}
-
-	if (!IsFFmpegOutputToURL() && LowDiskSpace()) {
-		DiskSpaceMessage();
-		return;
-	}
 
 	OnEvent(OBS_FRONTEND_EVENT_RECORDING_STARTING);
 
@@ -370,10 +364,6 @@ void OBSBasic::UpdateIsRecordingPausable()
 	isRecordingPausable = !shared;
 }
 
-#define MBYTE (1024ULL * 1024ULL)
-#define MBYTES_LEFT_STOP_REC 50ULL
-#define MAX_BYTES_LEFT (MBYTES_LEFT_STOP_REC * MBYTE)
-
 void OBSBasic::DiskSpaceMessage()
 {
 	blog(LOG_ERROR, "Recording stopped because of low disk space");
@@ -383,18 +373,7 @@ void OBSBasic::DiskSpaceMessage()
 
 bool OBSBasic::LowDiskSpace()
 {
-	const char *path;
-
-	path = GetCurrentOutputPath();
-	if (!path)
-		return false;
-
-	uint64_t num_bytes = os_get_free_disk_space(path);
-
-	if (num_bytes < (MAX_BYTES_LEFT))
-		return true;
-	else
-		return false;
+	return OutputPreCheck::IsLowDiskSpace();
 }
 
 void OBSBasic::CheckDiskSpaceRemaining()

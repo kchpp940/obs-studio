@@ -75,6 +75,8 @@ target_sources(
     components/SourceTreeModel.hpp
     components/TextSourceToolbar.cpp
     components/TextSourceToolbar.hpp
+    components/OutputPreCheck.cpp
+    components/OutputPreCheck.hpp
     components/UIValidation.cpp
     components/UIValidation.hpp
     components/UrlPushButton.cpp
