@@ -42,3 +42,11 @@ target_include_directories(test_output_precheck PRIVATE ${CMOCKA_INCLUDE_DIR})
 target_link_libraries(test_output_precheck PRIVATE OBS::libobs ${CMOCKA_LIBRARIES})
 
 add_test(test_output_precheck ${CMAKE_CURRENT_BINARY_DIR}/test_output_precheck)
+
+# Output validation test V2 (accurate function-level inspection)
+# This test verifies the exact placement of checks within specific functions
+add_executable(test_output_validation_v2 test_output_validation_v2.c)
+target_include_directories(test_output_validation_v2 PRIVATE ${CMOCKA_INCLUDE_DIR})
+target_link_libraries(test_output_validation_v2 PRIVATE OBS::libobs ${CMOCKA_LIBRARIES})
+
+add_test(test_output_validation_v2 ${CMAKE_CURRENT_BINARY_DIR}/test_output_validation_v2)
