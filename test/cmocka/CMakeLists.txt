@@ -35,3 +35,10 @@ target_include_directories(test_output_validation PRIVATE ${CMOCKA_INCLUDE_DIR})
 target_link_libraries(test_output_validation PRIVATE OBS::libobs ${CMOCKA_LIBRARIES})
 
 add_test(test_output_validation ${CMAKE_CURRENT_BINARY_DIR}/test_output_validation)
+
+# Output pre-check validation test (NEW - contract tests for 5 entry paths)
+add_executable(test_output_precheck test_output_precheck.c)
+target_include_directories(test_output_precheck PRIVATE ${CMOCKA_INCLUDE_DIR})
+target_link_libraries(test_output_precheck PRIVATE OBS::libobs ${CMOCKA_LIBRARIES})
+
+add_test(test_output_precheck ${CMAKE_CURRENT_BINARY_DIR}/test_output_precheck)
