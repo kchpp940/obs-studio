@@ -20,7 +20,9 @@
 #include "OBSBasic.hpp"
 
 #include <components/UIValidation.hpp>
+#include <dialogs/HealthCheckDialog.hpp>
 #include <dialogs/OBSRemux.hpp>
+#include <utility/HealthChecker.hpp>
 
 #include <qt-wrappers.hpp>
 
@@ -121,6 +123,31 @@ void OBSBasic::StartRecording()
 	if (!IsFFmpegOutputToURL() && LowDiskSpace()) {
 		DiskSpaceMessage();
 		return;
+	}
+
+	bool healthCheckEnabled = config_get_bool(App()->GetUserConfig(), "BasicWindow", "EnableHealthCheck");
+	if (healthCheckEnabled) {
+		HealthChecker checker;
+		HealthCheckResults results = checker.RunAllChecks();
+
+		if (!results.AllPassed()) {
+			HealthCheckDialog dialog(this);
+			dialog.SetResults(results);
+
+			HealthCheckDialog::Result dialogResult = HealthCheckDialog::Result::Cancel;
+			if (dialog.exec() == QDialog::Accepted) {
+				dialogResult = dialog.GetDialogResult();
+			}
+
+			switch (dialogResult) {
+			case HealthCheckDialog::Result::Cancel:
+				return;
+			case HealthCheckDialog::Result::Continue:
+				break;
+			case HealthCheckDialog::Result::StartRecording:
+				break;
+			}
+		}
 	}
 
 	OnEvent(OBS_FRONTEND_EVENT_RECORDING_STARTING);

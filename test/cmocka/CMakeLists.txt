@@ -28,3 +28,7 @@ target_include_directories(test_os_path PRIVATE ${CMOCKA_INCLUDE_DIR})
 target_link_libraries(test_os_path PRIVATE OBS::libobs ${CMOCKA_LIBRARIES})
 
 add_test(test_os_path ${CMAKE_CURRENT_BINARY_DIR}/test_os_path)
+
+# HealthCheckRules test (standalone C++ test)
+add_executable(test_health_check_rules test_health_check_rules.cpp)
+target_compile_features(test_health_check_rules PRIVATE cxx_std_17)
