@@ -391,8 +391,6 @@ void OBSApp::InitUserConfigDefaults()
 
 	config_set_default_int(userConfig, "Appearance", "FontScale", 10);
 	config_set_default_int(userConfig, "Appearance", "Density", 1);
-
-	config_set_default_bool(userConfig, "BasicWindow", "EnableHealthCheck", true);
 }
 
 static bool do_mkdir(const char *path)

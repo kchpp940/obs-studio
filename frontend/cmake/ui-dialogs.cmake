@@ -43,6 +43,4 @@ target_sources(
     dialogs/OBSRemux.hpp
     dialogs/OBSWhatsNew.cpp
     dialogs/OBSWhatsNew.hpp
-    dialogs/HealthCheckDialog.cpp
-    dialogs/HealthCheckDialog.hpp
 )

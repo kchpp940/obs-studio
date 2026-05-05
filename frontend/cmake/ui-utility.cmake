@@ -71,8 +71,4 @@ target_sources(
     utility/system-info.hpp
     utility/undo_stack.cpp
     utility/undo_stack.hpp
-    utility/HealthChecker.cpp
-    utility/HealthChecker.hpp
-    utility/HealthCheckRules.cpp
-    utility/HealthCheckRules.hpp
 )

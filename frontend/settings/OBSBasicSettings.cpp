@@ -1321,9 +1321,6 @@ void OBSBasicSettings::LoadGeneralSettings()
 	bool warnBeforeRecordStop = config_get_bool(App()->GetUserConfig(), "BasicWindow", "WarnBeforeStoppingRecord");
 	ui->warnBeforeRecordStop->setChecked(warnBeforeRecordStop);
 
-	bool enableHealthCheck = config_get_bool(App()->GetUserConfig(), "BasicWindow", "EnableHealthCheck");
-	ui->enableHealthCheck->setChecked(enableHealthCheck);
-
 	bool hideProjectorCursor = config_get_bool(App()->GetUserConfig(), "BasicWindow", "HideProjectorCursor");
 	ui->hideProjectorCursor->setChecked(hideProjectorCursor);
 
@@ -3018,8 +3015,6 @@ void OBSBasicSettings::SaveGeneralSettings()
 			ui->warnBeforeStreamStop->isChecked());
 	config_set_bool(App()->GetUserConfig(), "BasicWindow", "WarnBeforeStoppingRecord",
 			ui->warnBeforeRecordStop->isChecked());
-	config_set_bool(App()->GetUserConfig(), "BasicWindow", "EnableHealthCheck",
-			ui->enableHealthCheck->isChecked());
 
 	if (WidgetChanged(ui->hideProjectorCursor)) {
 		config_set_bool(App()->GetUserConfig(), "BasicWindow", "HideProjectorCursor",
